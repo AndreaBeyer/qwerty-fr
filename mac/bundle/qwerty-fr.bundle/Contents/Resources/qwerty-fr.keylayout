@@ -428,28 +428,28 @@
             <key code="10" action="` 1"/>
             <key code="11" output="ß"/>
             <key code="12" output="â"/>
-            <key code="13" output="é"/>
-            <key code="14" action="è"/>
-            <key code="15" output="®"/>
-            <key code="16" action=" ̑"/>
+            <key code="13" action="è"/>
+            <key code="14" output="é"/>
+            <key code="15" output="ê"/>
+            <key code="16" output="û"/>
             <key code="17" output="þ"/>
             <key code="18" output="¹"/>
             <key code="19" output="²"/>
-            <key code="20" output="ê"/>
+            <key code="20" output="®"/>
             <key code="21" output="€"/>
             <key code="22" action="circumflex"/>
             <key code="23" action="¯ 3"/>
             <key code="24" action="≠"/>
-            <key code="25" output="ô"/>
+            <key code="25" action="ò"/>
             <key code="26" output="û"/>
             <key code="27" output="–"/>
-            <key code="28" action="î"/>
+            <key code="28" action="ì"/>
             <key code="29" output="ø"/>
             <key code="30" action="»"/>
-            <key code="31" action="ò"/>
+            <key code="31" output="ô"/>
             <key code="32" action="ù"/>
             <key code="33" action="«"/>
-            <key code="34" action="ì"/>
+            <key code="34" action="î"/>
             <key code="35" output="œ"/>
             <key code="36" output="&#x000D;"/>
             <key code="37" output="ö"/>
@@ -540,10 +540,10 @@
             <key code="10" action="~"/>
             <key code="11" action="ß"/>
             <key code="12" output="Â"/>
-            <key code="13" action="É"/>
-            <key code="14" output="È"/>
-            <key code="15" action="©"/>
-            <key code="16" action="action 1"/>
+            <key code="13" output="È"/>
+            <key code="14" action="É"/>
+            <key code="15" output="Ê"/>
+            <key code="16" output="Û"/>
             <key code="17" action="action"/>
             <key code="18" output="¡"/>
             <key code="19" action="˝"/>
@@ -552,16 +552,16 @@
             <key code="22" action="caron"/>
             <key code="23" action="˙"/>
             <key code="24" action="≈"/>
-            <key code="25" output="Ô"/>
+            <key code="25" output="Ò"/>
             <key code="26" output="Û"/>
             <key code="27" output="—"/>
-            <key code="28" output="Î"/>
+            <key code="28" action="Ì"/>
             <key code="29" output="Ø"/>
             <key code="30" action="”"/>
-            <key code="31" output="Ò"/>
+            <key code="31" output="Ô"/>
             <key code="32" output="Ù"/>
             <key code="33" action="“"/>
-            <key code="34" action="Ì"/>
+            <key code="34" output="Î"/>
             <key code="35" action="Œ"/>
             <key code="36" output="&#x000D;"/>
             <key code="37" action="Ö"/>
@@ -1015,7 +1015,7 @@
             <when state="none" output="0"/>
             <when state="caron" output="₀"/>
             <when state="circumflex" output="⁰"/>
-            <when state="math" output="⟩"/>
+            <when state="math" output="〉"/>
         </action>
         <action id="1">
             <when state="none" next="s2"/>
@@ -1062,6 +1062,7 @@
             <when state="greek letter" output="Υ"/>
             <when state="inverted breve" output="Ȗ"/>
             <when state="macron" output="Ū"/>
+            <when state="math" output="∩"/>
             <when state="ogonek" output="Ų"/>
             <when state="ring" output="Ů"/>
             <when state="s1" output="Ú"/>
