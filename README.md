@@ -12,6 +12,8 @@ Dérivé de [qwerty-fr](https://github.com/qwerty-fr/qwerty-fr), avec des ajuste
 | E | é | É |
 | R | ê | Ê |
 | Y | û | Û |
+| U | ù | Ù |
+| Q | â | Â |
 | I | î | Î |
 | O | ô | Ô |
 | 8 | ì | Ì |
@@ -19,8 +21,17 @@ Dérivé de [qwerty-fr](https://github.com/qwerty-fr/qwerty-fr), avec des ajuste
 | A | à | À |
 | C | ç | Ç |
 | P | œ | Œ |
+| S | æ | Æ |
+| D | ë | Ë |
+| J | ü | Ü |
+| K | ï | Ï |
+| H | ÿ | Ÿ |
+| Z | ä | Ä |
+| L | ö | Ö |
 
 L'arobase `@` reste accessible avec **Maj + 2** ; la touche en haut à gauche conserve l'accent grave `` ` `` et `~` avec Maj. AltGr + 3 donne ®.
+
+Autres raccourcis utiles : **AltGr + [** → « ; **AltGr + ]** → » ; **AltGr + Espace** → espace insécable ; **AltGr + Maj + Espace** → espace fine insécable. Les raccourcis de lettres du tableau incluent les accents usuels, pas uniquement les modifications personnalisées.
 
 ### Linux (Debian, Ubuntu et GNOME/Wayland)
 
@@ -31,17 +42,17 @@ L'arobase `@` reste accessible avec **Maj + 2** ; la touche en haut à gauche co
 
 Pour une mise à jour depuis la version 1.1.0, ajouter la nouvelle source avant de retirer l’ancienne.
 
+**Facultatif (Vocalinux / IBus sous GNOME)** : si la dictée reconnaît la voix mais ne peut pas insérer le texte avec ce clavier, lancer `python3 install-ibus.py` après l’installation du clavier (IBus et `python3-gi` nécessaires). Fermer puis rouvrir la session. Le script ajoute uniquement un moteur IBus utilisateur, sans changement du clavier sélectionné ni des réglages Vocalinux.
+
 Le script installe la disposition dans `~/.config/xkb/` (ou `$XDG_CONFIG_HOME/xkb/`) et ne modifie pas les fichiers système. Testé sur Debian 13/GNOME. Les touches mortes utilisent les compositions Linux natives ; les touches mortes mathématiques personnalisées de Windows/macOS ne sont pas toutes disponibles sous Linux.
 
-### Windows
+### Windows (x86-64 et x86)
 
-1. Télécharger puis extraire `QWERTY-FR-Windows.zip`.
-2. Installer [Microsoft Keyboard Layout Creator 1.4](https://www.microsoft.com/en-us/download/details.aspx?id=102134) sur Windows compatible.
-3. Ouvrir MSKLC, choisir **File → Load Source File…**, sélectionner `qwertyfr.utf16le-bom.klc`, puis **Project → Validate Layout** et **Test Keyboard Layout**.
-4. Choisir **Project → Build DLL and Setup Package**, puis lancer le `setup.exe` généré dans le dossier de sortie.
-5. Ajouter **French qwerty layout - Custom** dans les options de langue et de clavier de Windows, puis basculer avec **Win + Espace**.
+1. Télécharger puis extraire **`QWERTY-FR-Windows.zip`** depuis les releases.
+2. Exécuter `setup.exe` et suivre l’assistant d’installation (droits administrateur requis). Aucun logiciel supplémentaire n'est nécessaire.
+3. Choisir **QWERTY-FR** dans les options de langue et de clavier de Windows, puis basculer avec **Win + Espace**. Fermer puis rouvrir la session si nécessaire.
 
-La release fournit le fichier source KLC, pas un installateur Windows précompilé. La compilation et le test natif doivent être faits sur Windows ; la compatibilité des versions récentes de Windows et ARM n'a pas été vérifiée.
+Si une ancienne version est déjà installée, la désinstaller depuis les applications Windows avant d’installer la nouvelle. Le fichier source KLC est également fourni pour les développeurs. L’installateur n’est pas signé avec un certificat de signature de code ; ne pas désactiver les protections de Windows. ARM64 non pris en charge.
 
 ### macOS
 
@@ -54,7 +65,7 @@ Le bundle a été vérifié par des tests de ses tables ANSI/ISO ; il n'a pas é
 
 ## English
 
-A fork of [qwerty-fr](https://github.com/qwerty-fr/qwerty-fr), customized for typing French on QWERTY without giving up the familiar programming symbols. Use AltGr (Option on macOS) for the accents in the table above, and add Shift for uppercase. `@` is still Shift+2; the top-left key is backtick/tilde.
+A fork of [qwerty-fr](https://github.com/qwerty-fr/qwerty-fr), customized for typing French on QWERTY without giving up the familiar programming symbols. Use AltGr (Option on macOS) for the accents in the table above, and add Shift for uppercase. `@` is still Shift+2; the top-left key is backtick/tilde. AltGr + [ and ] produce French guillemets; AltGr + Space produces a non-breaking space, and adding Shift produces a narrow non-breaking space.
 
 ### Linux (Debian, Ubuntu, GNOME/Wayland)
 
@@ -65,17 +76,17 @@ A fork of [qwerty-fr](https://github.com/qwerty-fr/qwerty-fr), customized for ty
 
 When upgrading from 1.1.0, add the new input source before removing the old one.
 
+**Optional (Vocalinux / IBus on GNOME)**: if dictation recognizes speech but cannot insert text, run `python3 install-ibus.py` after installing the layout (requires IBus and `python3-gi`). Log out and back in. The script registers a user-specific IBus engine without changing the selected layout or Vocalinux settings.
+
 The script installs only in `~/.config/xkb/` (or `$XDG_CONFIG_HOME/xkb/`). Tested on Debian 13/GNOME. Linux uses native dead-key composition; not all custom Windows/macOS mathematical dead keys are available.
 
-### Windows
+### Windows (x86-64 and x86)
 
-1. Download and extract `QWERTY-FR-Windows.zip`.
-2. Install [Microsoft Keyboard Layout Creator 1.4](https://www.microsoft.com/en-us/download/details.aspx?id=102134) on a compatible Windows system.
-3. Choose **File → Load Source File…** and select `qwertyfr.utf16le-bom.klc`. Use **Project → Validate Layout** and **Test Keyboard Layout**.
-4. Choose **Project → Build DLL and Setup Package**, then run the generated `setup.exe`.
-5. Add **French qwerty layout - Custom** in Windows language/keyboard settings and switch with **Win + Space**.
+1. Download and extract **`QWERTY-FR-Windows.zip`** from Releases.
+2. Run `setup.exe` and follow the installer (administrator rights required). No additional software is needed.
+3. Select **QWERTY-FR** in Windows language/keyboard settings and switch with **Win + Space**. Log out and back in if needed.
 
-The release includes the KLC source, not a precompiled installer. Native Windows compilation/testing, recent Windows versions and ARM compatibility have not been verified.
+If you have an older version, uninstall it from Windows Apps before installing the new one. The KLC source remains available for developers. The installer is not code-signed; do not disable Windows security protections. ARM64 is not supported.
 
 ### macOS
 

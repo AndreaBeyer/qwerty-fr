@@ -1,0 +1,51 @@
+name: Validate Windows installer
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Draft release tag to test
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - name: Download candidate and verify checksum
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+$') { throw 'Invalid release tag' }
+          gh release download $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --pattern QWERTY-FR-Windows.zip --pattern SHA256SUMS.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Download failed' }
+          $line = Get-Content SHA256SUMS.txt | Where-Object { $_ -match ' QWERTY-FR-Windows\.zip$' }
+          if (($line -split '\s+')[0] -ne (Get-FileHash QWERTY-FR-Windows.zip -Algorithm SHA256).Hash) { throw 'Hash mismatch' }
+          Expand-Archive QWERTY-FR-Windows.zip -DestinationPath package
+      - name: Install and verify the actual x64 Windows package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $root = Join-Path $PWD 'package'
+          if (!(Test-Path "$root\setup.exe")) { throw 'Missing setup.exe' }
+          $msi = Join-Path $root 'qwertyfr_amd64.msi'
+          $log = Join-Path $PWD 'install.log'
+          $proc = Start-Process msiexec.exe -ArgumentList @('/i', ('"'+$msi+'"'), '/qn', '/norestart', '/L*v', ('"'+$log+'"')) -Wait -PassThru
+          if ($proc.ExitCode -notin @(0,3010)) { Get-Content $log -Tail 100; throw "MSI failed: $($proc.ExitCode)" }
+          foreach ($pair in @(@('amd64', 'System32'), @('wow64', 'SysWOW64'))) {
+            $source = Join-Path $root "$($pair[0])\qwertyfr.dll"
+            $dest = Join-Path $env:SystemRoot "$($pair[1])\qwertyfr.dll"
+            if (!(Test-Path $dest)) { throw "Missing $dest" }
+            if ((Get-FileHash $source).Hash -ne (Get-FileHash $dest).Hash) { throw 'Installed binary mismatch' }
+          }
+          $layouts = Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts' | Where-Object {
+            (Get-ItemProperty $_.PSPath -Name 'Layout File' -ErrorAction SilentlyContinue).'Layout File' -eq 'qwertyfr.dll'
+          }
+          if (@($layouts).Count -lt 1) { throw 'Keyboard not registered' }
+          $name = (Get-ItemProperty @($layouts)[0].PSPath -Name 'Layout Text').'Layout Text'
+          if ($name -notmatch 'QWERTY-FR') { throw "Unexpected keyboard name: $name" }
+          Write-Host "Verified registered layout $($layouts[0].PSChildName): $name"
