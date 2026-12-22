@@ -6,8 +6,8 @@ import re
 import tempfile
 import xml.etree.ElementTree as ET
 
-LAYOUT = 'andrea_qwerty'
-DESCRIPTION = 'QWERTY-FR (Andréa)'
+LAYOUT = 'qwertyfr_custom'
+DESCRIPTION = 'QWERTY-FR'
 
 def atomic_write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -21,7 +21,7 @@ def atomic_write(path, data):
         tmp.unlink(missing_ok=True)
 
 
-def install(root):
+def install(root, layout=LAYOUT):
     source = (Path(__file__).parent / 'us_qwerty-fr').read_text(encoding='utf-8')
     symbols = re.sub(r'partial alphanumeric_keys\s+xkb_symbols "qwerty-fr"',
                      'default partial alphanumeric_keys\nxkb_symbols "basic"', source, count=1)
@@ -29,7 +29,7 @@ def install(root):
         raise ValueError('Missing expected layout declaration')
     symbols = re.sub(r'name\[Group1\]\s*=\s*"[^"]*";',
                      f'name[Group1] = "{DESCRIPTION}";', symbols, count=1)
-    symbols = '// QWERTY-FR, adapted by Andrea Beyer; MIT license.\n' + symbols
+    symbols = '// QWERTY-FR, custom layout; MIT license.\n' + symbols
     registry = root / 'rules' / 'evdev.xml'
     if registry.exists():
         doc = ET.parse(registry, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
@@ -43,15 +43,15 @@ def install(root):
         model_list = doc.getroot().find('modelList')
         doc.getroot().insert(1 if model_list is not None else 0, layout_list)
     for existing in list(layout_list):
-        if existing.findtext('configItem/name') == LAYOUT:
+        if existing.findtext('configItem/name') == layout:
             layout_list.remove(existing)
     item = ET.SubElement(ET.SubElement(layout_list, 'layout'), 'configItem')
-    for name, value in [('name', LAYOUT), ('shortDescription', 'fr'), ('description', DESCRIPTION)]:
+    for name, value in [('name', layout), ('shortDescription', 'fr'), ('description', DESCRIPTION)]:
         ET.SubElement(item, name).text = value
     ET.SubElement(ET.SubElement(item, 'countryList'), 'iso3166Id').text = 'FR'
     ET.SubElement(ET.SubElement(item, 'languageList'), 'iso639Id').text = 'fra'
     ET.indent(doc, space='  ')
-    atomic_write(root / 'symbols' / LAYOUT, symbols)
+    atomic_write(root / 'symbols' / layout, symbols)
     atomic_write(registry, '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE xkbConfigRegistry SYSTEM "xkb.dtd">\n' + ET.tostring(doc.getroot(), encoding='unicode') + '\n')
 
 if __name__ == '__main__':

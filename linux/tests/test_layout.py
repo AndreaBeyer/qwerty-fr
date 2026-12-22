@@ -25,7 +25,7 @@ class LayoutTest(unittest.TestCase):
             for _ in range(2):
                 subprocess.run([sys.executable, str(INSTALL)], env=env, check=True, stdout=subprocess.DEVNULL)
             tree = ET.parse(registry)
-            self.assertEqual([x.text for x in tree.findall('./layoutList/layout/configItem/name')], ['other', 'andrea_qwerty'])
+            self.assertEqual([x.text for x in tree.findall('./layoutList/layout/configItem/name')], ['other', 'qwertyfr_custom'])
             # Run the compiler in a new process so the isolated config is used.
             subprocess.run([sys.executable, str(Path(__file__)), '--check-keys'], env=env, check=True)
 
@@ -35,7 +35,7 @@ def check_keys():
     def bind(name, result, args):
         f = getattr(lib, name); f.restype = result; f.argtypes = args; return f
     context = bind('xkb_context_new', ptr, [C.c_int])(0)
-    names = Names(b'evdev', b'pc105', b'andrea_qwerty', b'', b'caps:none,numpad:mac')
+    names = Names(b'evdev', b'pc105', b'qwertyfr_custom', b'', b'caps:none,numpad:mac')
     km = bind('xkb_keymap_new_from_names', ptr, [ptr, C.POINTER(Names), C.c_int])(context, C.byref(names), 0)
     assert km, 'XKB map must compile'
     code = bind('xkb_keymap_key_by_name', uint, [ptr,C.c_char_p]); new = bind('xkb_state_new',ptr,[ptr]); update=bind('xkb_state_update_key',uint,[ptr,uint,C.c_int]); utf=bind('xkb_state_key_get_utf32',uint,[ptr,uint]); release=bind('xkb_state_unref',None,[ptr]);

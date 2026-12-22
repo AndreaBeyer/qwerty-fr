@@ -3,10 +3,10 @@
 <plist version="1.0">
 <dict>
 	<key>BuildVersion</key>
-	<string>1.1.0</string>
+	<string>1.1.1</string>
 	<key>ProjectName</key>
 	<string>qwerty-fr</string>
 	<key>SourceVersion</key>
-	<string>1100</string>
+	<string>1101</string>
 </dict>
 </plist>

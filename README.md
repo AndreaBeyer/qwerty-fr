@@ -1,6 +1,6 @@
 # QWERTY-FR · Custom layout
 
-[Français](#français) · [English](#english) · [Downloads / Téléchargements](https://github.com/AndreaBeyer/qwerty-fr/releases/latest)
+[Français](#français) · [English](#english) · Downloads / Téléchargements: Releases
 
 ## Français
 
@@ -26,8 +26,10 @@ L'arobase `@` reste accessible avec **Maj + 2** ; la touche en haut à gauche co
 
 1. Télécharger puis extraire `QWERTY-FR-Linux.zip` depuis les releases.
 2. Ouvrir un terminal dans le dossier extrait et lancer `python3 install-user.py` (Python 3 requis). Aucun `sudo` nécessaire.
-3. Dans **Paramètres → Clavier → Sources de saisie**, ajouter **QWERTY-FR (Andréa)** (français). Si nécessaire, fermer puis rouvrir la session pour que GNOME découvre la disposition.
+3. Dans **Paramètres → Clavier → Sources de saisie**, ajouter **QWERTY-FR** (français). Si nécessaire, fermer puis rouvrir la session pour que GNOME découvre la disposition.
 4. Basculer avec **Super + Espace**. Conserver une autre disposition comme solution de secours.
+
+Pour une mise à jour depuis la version 1.1.0, ajouter la nouvelle source avant de retirer l’ancienne.
 
 Le script installe la disposition dans `~/.config/xkb/` (ou `$XDG_CONFIG_HOME/xkb/`) et ne modifie pas les fichiers système. Testé sur Debian 13/GNOME. Les touches mortes utilisent les compositions Linux natives ; les touches mortes mathématiques personnalisées de Windows/macOS ne sont pas toutes disponibles sous Linux.
 
@@ -58,8 +60,10 @@ A fork of [qwerty-fr](https://github.com/qwerty-fr/qwerty-fr), customized for ty
 
 1. Download and extract `QWERTY-FR-Linux.zip` from Releases.
 2. Open a terminal in the extracted folder and run `python3 install-user.py` (Python 3 required; no sudo).
-3. Open **Settings → Keyboard → Input Sources**, add **QWERTY-FR (Andréa)** under French. Log out and back in if needed to refresh the list.
+3. Open **Settings → Keyboard → Input Sources**, add **QWERTY-FR** under French. Log out and back in if needed to refresh the list.
 4. Switch with **Super + Space** and keep your previous input source as a fallback.
+
+When upgrading from 1.1.0, add the new input source before removing the old one.
 
 The script installs only in `~/.config/xkb/` (or `$XDG_CONFIG_HOME/xkb/`). Tested on Debian 13/GNOME. Linux uses native dead-key composition; not all custom Windows/macOS mathematical dead keys are available.
 
